@@ -1,0 +1,33 @@
+<h2 class="text-center">Lista de Patrimônio</h2>
+
+<div class="container">
+  <div class="grid">
+    <div class="card" *ngFor="let item of itens">      
+      <div class="card-image">
+        <img
+          [src]="item.imagem || 'https://placehold.co/600?text=Imagem%20n%C3%A3o%20encontrada'"
+          alt="imagem"
+          (click)="abrirZoom(item.imagem)"
+          (error)="onImgError($event)"
+          class="clickable"
+        />
+      </div>
+      <div class="card-content" style="">
+        <h3 class="text-center"><strong>Patrimonio:</strong> {{ item.patrimonio }}</h3>
+        <p><strong>Andar:</strong> {{ item.andar }}</p>
+        <p><strong>Descrição:</strong> {{ item.titulo }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="overlay" *ngIf="imagemZoom" (click)="fecharZoom()">
+  <img
+    [src]="imagemZoom"
+    class="zoom-image"
+    (click)="$event.stopPropagation()"
+  />
+
+  <button class="close-btn" (click)="fecharZoom()">✕</button>
+</div>
